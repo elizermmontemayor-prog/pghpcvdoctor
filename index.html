@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PCV Protocol Generator</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero">
+        <div class="eyebrow">Neuro-Oncology Form Builder</div>
+        <h1>PCV Protocol Generator</h1>
+        <p>
+          Fill in the patient details, review the computed BSA, chemotherapy
+          doses, cycle dates, and package estimates, then export Word-compatible
+          protocol and assistance documents.
+        </p>
+      </section>
+
+      <section class="layout">
+        <form id="patient-form" class="panel form-panel">
+          <div class="section-title">
+            <h2>Patient Details</h2>
+            <button class="ghost" type="button" id="load-sample">Load Sample</button>
+          </div>
+
+          <label>
+            Name
+            <input id="name" autocomplete="name" value="Dela Cruz, Juan Santos" />
+          </label>
+
+          <div class="field-grid">
+            <label>
+              Case Number
+              <input id="caseNumber" value="5223292" />
+            </label>
+            <label>
+              Contact Number
+              <input id="contactNumber" value="09171234567" />
+            </label>
+          </div>
+
+          <label>
+            Address
+            <textarea id="address" rows="2">123 Sample Street, Manila</textarea>
+          </label>
+
+          <label>
+            Diagnosis / PWI
+            <textarea id="diagnosis" rows="2">Oligodendroglioma, IDH-mutant and 1p/19q-codeleted, CNS WHO grade 3</textarea>
+          </label>
+
+          <div class="field-grid three">
+            <label>
+              Age
+              <input id="age" type="number" min="0" value="45" />
+            </label>
+            <label>
+              Sex
+              <select id="sex">
+                <option>Male</option>
+                <option>Female</option>
+              </select>
+            </label>
+            <label>
+              Date on Form
+              <input id="formDate" type="date" />
+            </label>
+          </div>
+
+          <div class="unit-row">
+            <div class="unit-card">
+              <div class="unit-header">
+                <span>Weight</span>
+                <div class="segmented" role="group" aria-label="Weight unit">
+                  <button type="button" class="active" data-unit-target="weightUnit" data-unit="kg">kg</button>
+                  <button type="button" data-unit-target="weightUnit" data-unit="lb">lb</button>
+                </div>
+              </div>
+              <label>
+                <span id="weight-label">Weight in kg</span>
+                <input id="weight" type="number" min="0" step="0.1" value="70" />
+              </label>
+            </div>
+
+            <div class="unit-card">
+              <div class="unit-header">
+                <span>Height</span>
+                <div class="segmented" role="group" aria-label="Height unit">
+                  <button type="button" class="active" data-unit-target="heightUnit" data-unit="cm">cm</button>
+                  <button type="button" data-unit-target="heightUnit" data-unit="ftin">ft/in</button>
+                </div>
+              </div>
+              <div id="height-cm-fields">
+                <label>
+                  Height in cm
+                  <input id="heightCm" type="number" min="0" step="0.1" value="165" />
+                </label>
+              </div>
+              <div id="height-ft-fields" class="hidden height-pair">
+                <label>
+                  Feet
+                  <input id="heightFt" type="number" min="0" value="5" />
+                </label>
+                <label>
+                  Inches
+                  <input id="heightIn" type="number" min="0" max="11" step="0.1" value="5" />
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-title compact">
+            <h2>Treatment Setup</h2>
+          </div>
+
+          <div class="field-grid single">
+            <label>
+              Cycle 1 Day 1
+              <input id="cycleStart" type="date" />
+            </label>
+          </div>
+
+          <div class="field-grid adjustment-grid">
+            <label>
+              Latest Dose Adjustment Cycle
+              <select id="adjustmentCycle">
+                <option value="none">None</option>
+                <option value="1">Cycle 1</option>
+                <option value="2">Cycle 2</option>
+                <option value="3">Cycle 3</option>
+                <option value="4">Cycle 4</option>
+                <option value="5">Cycle 5</option>
+                <option value="6">Cycle 6</option>
+              </select>
+            </label>
+            <label>
+              Date Started
+              <input id="adjustmentDate" type="date" />
+            </label>
+          </div>
+
+          <div class="field-grid treatment-grid">
+            <label class="check-row">
+              <input id="includeProcarbazine" type="checkbox" checked />
+              <span>Include Procarbazine in protocol</span>
+            </label>
+            <label>
+              Lomustine Dose
+              <select id="lomustineDoseMode">
+                <option value="110">110 mg/m²</option>
+                <option value="130">130 mg/m²</option>
+                <option value="specified">As specified</option>
+              </select>
+            </label>
+            <label id="custom-lomustine-field" class="hidden">
+              Specified Lomustine Dose, mg/m²
+              <input id="customLomustineDose" type="number" min="0" step="1" value="110" />
+            </label>
+          </div>
+
+          <label>
+            General Plan
+            <textarea id="generalPlan" rows="2" readonly>radiotherapy then adjuvant chemotherapy with procarbazine and lomustine every 6 weeks for 6 cycles</textarea>
+          </label>
+
+          <details class="pricing" open>
+            <summary>Pricing Defaults</summary>
+            <div class="field-grid">
+              <label>
+                Lomustine package price
+                <input id="lomustinePrice" type="number" min="0" value="12000" />
+              </label>
+              <label>
+                Lomustine caps per package
+                <input id="lomustinePack" type="number" min="1" value="6" />
+              </label>
+              <label>
+                Procarbazine package price
+                <input id="procarbazinePrice" type="number" min="0" value="15000" />
+              </label>
+              <label>
+                Procarbazine caps per package
+                <input id="procarbazinePack" type="number" min="1" value="50" />
+              </label>
+            </div>
+          </details>
+
+          <div class="actions">
+            <button type="button" id="download-all">Download ZIP</button>
+            <button type="button" class="ghost" id="print-preview">Print Preview</button>
+          </div>
+        </form>
+
+        <aside class="panel summary-panel">
+          <div class="section-title">
+            <div>
+              <h2>Live Summary</h2>
+              <p>Computed from the current form values.</p>
+            </div>
+          </div>
+
+          <div class="metric-grid">
+            <div>
+              <span>BSA</span>
+              <strong id="bsa">--</strong>
+            </div>
+            <div>
+              <span>Date on Form</span>
+              <strong id="form-date-label">--</strong>
+            </div>
+            <div>
+              <span>Total Price</span>
+              <strong id="total-price">--</strong>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Drug</th>
+                  <th>Patient Dose</th>
+                  <th>Caps</th>
+                  <th>Cost</th>
+                </tr>
+              </thead>
+              <tbody id="dose-rows"></tbody>
+            </table>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Cycle</th>
+                  <th>Lomustine</th>
+                  <th>Procarbazine</th>
+                </tr>
+              </thead>
+              <tbody id="cycle-rows"></tbody>
+            </table>
+          </div>
+
+          <div class="note">
+            PCV timing follows the source files: Lomustine on Day 1,
+            Procarbazine on Days 8-21, repeated every 6 weeks for 6 cycles.
+          </div>
+        </aside>
+      </section>
+
+      <section class="panel preview-panel">
+        <div class="section-title">
+          <div>
+            <h2>Document Preview</h2>
+            <p>Choose an output to review before downloading.</p>
+          </div>
+          <select id="preview-select" aria-label="Document preview">
+            <option value="protocol">PCV Protocol</option>
+            <option value="endorsement">Chemo Endorsement</option>
+            <option value="dswd">DSWD Letter</option>
+            <option value="pcso">PCSO Letter</option>
+            <option value="lstb">LSTB Letter</option>
+            <option value="jl">Justification Letter</option>
+          </select>
+        </div>
+        <article id="document-preview" class="document"></article>
+      </section>
+    </main>
+    <script src="./vendor/jszip.min.js"></script>
+    <script src="./templates.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
